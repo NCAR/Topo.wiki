@@ -1,3 +1,21 @@
 # How to generate "standard" topography files
 
-To generate topography files use go to **cubed_to_target** directory
+1. The instructions below assume you have cloned this repository and are in the repository directory. For example:
+
+% git clone https://github.com/NCAR/Topo
+% cd Topo
+
+2. To run latest science validated tag:
+
+%  git checkout NCAR_Topo_2_0
+
+3. 
+
+% cd cube_to_target
+
+4. Compile code (on NCAR's Cheyenne cluster). Any specific compiler options can be changed in machine_settings.make)
+
+% module load gnu/10.1.0
+% make
+
+5. 
