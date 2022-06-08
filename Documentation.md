@@ -15,7 +15,7 @@
 ```
 4. Compile code (on NCAR's Cheyenne cluster). Any specific compiler options can be changed in machine_settings.make)
 ```
-% module load gnu/10.1.0
+% module load gnu/9.1.0 
 % make
 ```
 5. To test that code works properly you may run one of the fast regression tests:
