@@ -52,7 +52,7 @@ The topo software operates in terms of command line namelist variables, e.g.,
 ./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc  --intermediate_cs_name /glade/p/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid ne30pg3 --smoothing_scale 100.0 --name_email_of_creator 'Peter Hjort Lauritzen, pel@ucar.edu'
 ```
 
-The final topo file will (by default) be written to the output/ directory. The default setup uses a Laplacian smoother to smooth topography on the intermediate cubed-sphere grid (typically ~3km grid that is used to separate scales for SGH and SGH30). The smoother is not active over ocean to prevent the topography from "leaking" into ocean. By default the computation of sub-grid-scale ridge variables is turned on.
+The final topo file will (by default) be written to the output/ directory. The default setup uses a Laplacian smoother to smooth topography (geopotential, PHIS) on the intermediate cubed-sphere grid (typically ~3km grid that is used to separate scales for SGH and SGH30). The reason why the smoothing is applied on the high-resolution intermediate grid (and not on target grid) is that the sub-grid-scale ridge scheme requires the smoothed PHIS on this grid. The smoother is not active over ocean to prevent the topography from "leaking" into ocean. By default the computation of sub-grid-scale ridge variables is turned on.
 
 
 ## Required namelist variables
