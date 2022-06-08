@@ -22,4 +22,15 @@
 ```
 % source regr_test1.sh
 ```
-6. 
+6. If the regression test passed you should see
+```
+SUMMARY of cprnc:
+ A total number of     22 fields were compared
+          of which      0 had non-zero differences
+               and      0 had differences in fill patterns
+               and      0 had different dimension sizes
+ A total number of      0 fields could not be analyzed
+ A total number of      3 fields on file 1 were not found on file 2.
+ A total number of      0 fields on file 2 were not found on file 1.
+  diff_test: the two files DIFFER only in their field lists
+```
