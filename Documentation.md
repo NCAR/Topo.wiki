@@ -7,7 +7,7 @@
 
 2. To run latest science validated tag:
 
-%  git checkout NCAR_Topo_2_0
+% git checkout NCAR_Topo_2_0
 
 3. 
 
@@ -19,3 +19,7 @@
 % make
 
 5. 
+% git clone https://github.com/<GitHub userid>/CAM
+% cd CAM
+% git remote add ESCOMP https://github.com/ESCOMP/CAM
+% git fetch --tags ESCOMP
