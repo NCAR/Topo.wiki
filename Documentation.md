@@ -1,4 +1,4 @@
-# How to setup topo software
+# How to setup topo software and test it
 
 1. The instructions below assume you have cloned this repository and are in the repository directory. For example:
 ```
@@ -42,4 +42,4 @@ The topo software operates in terms of command line namelist variables, e.g.,
 ./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc  --intermediate_cs_name /glade/p/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid ne30pg3 --smoothing_scale 100.0 --find_ridges --name_email_of_creator 'Peter Hjort Lauritzen, pel@ucar.edu' --output_data_directory output/
 ```
 
-* ``` asdf```
+* `asd` ``asd`` ```asd```
