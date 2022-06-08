@@ -69,7 +69,7 @@ name_email_of_creator|\<str\>  | your name and Email address (for meta data on f
 
 Namelist | Type | Description
 -- | -- | --
-rrfac_max | \<int\>    | maximum refinement level, e.g., for grids refining from 1 degree to 1/4 degree rrfac_max=4 [required for var res]
+rrfac_max | \<int\>    | maximum refinement level, e.g., for grids refining from 1 degree to 1/4 degree rrfac_max=4 [required for var res]. Variable is used to choose stable iteration number for Laplacian smoother and (if rrfac_manipulation=True) used to bound the refinement factor
 rrfac_manipulation |  | enable manipulation of rrfac (used for spectral-element grids)
 
 
