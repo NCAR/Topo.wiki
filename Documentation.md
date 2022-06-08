@@ -42,6 +42,7 @@ SUMMARY of cprnc:
 ```
 which produces the file raster.pdf
 
+![Screen Shot 2022-06-08 at 9 28 53 AM](https://user-images.githubusercontent.com/8782989/172656486-cfb86309-5a47-47e3-a729-761966317998.png)
 
 
 # Namelist 
