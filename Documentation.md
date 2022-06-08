@@ -62,6 +62,8 @@ rrfac_manipulation |  | enable manipulation of rrfac (used for spectral-element 
 
 ## Namelist variables for Laplacian smoother
 
+[These namelist variables are usually only used by developers or for special applications!]
+
 Please note that the Laplacian smoother is used by default.
 
 Namelist | Type | Description
@@ -71,13 +73,17 @@ smooth_phis_numcycle |\<int\>  | number of sub-cycles for Laplacian smoother (fo
 
 ## Namelist variables for distance weighted smoother
 
+[These namelist variables are usually only used by developers or for special applications!]
+
 Namelist | Type | Description
 -- | -- | --
-distance_weighted_smoother |       | if not specified Laplacian smoothing operator used
+distance_weighted_smoother |       | enable distance weighted smoother (default is Laplacian smoother)
 use_prefilter              |       | 
 fine_radius                |\<int\>|
 
 ## Miscellaneous namelist options
+
+[These namelist variables are usually only used by developers or for special applications!]
 
 Namelist | Type | Description
 -- | -- | --
