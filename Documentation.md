@@ -35,12 +35,14 @@ SUMMARY of cprnc:
   diff_test: the two files DIFFER only in their field lists
 ```
 
-# Required namelist variables
+# Namelist 
 
 The topo software operates in terms of command line namelist variables, e.g.,
 ```
 ./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc  --intermediate_cs_name /glade/p/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid ne30pg3 --smoothing_scale 100.0 --name_email_of_creator 'Peter Hjort Lauritzen, pel@ucar.edu'
 ```
+
+## Required namelist variables
 
 Namelist | Description
 -- | --
@@ -50,10 +52,14 @@ output_grid          | grid identifier (recommend to follow standard CIME naming
 smoothing_scale      | specify amount of smoothing; standard smoothing level used in CAM is 100.0km for 1 degree applications, 50.0km for 1/2 degree, and so on. For rougher topography reduce smoothing scale.
 name_email_of_creator| your name and Email address (for meta data on final netCDF file)
 
-# Optional namelist variables
-
 Namelist | Description
 -- | --
 find_ridges          | compute sub-grid scale variables related to orientation of ridges
 output_data_directory | Directory where final topography file is placed (WARNING: software does not check is directory exists!). Default is output/
 
+## Namelist variables for regional refinement grids
+
+
+## Namelist variables for Laplacian smoother
+
+## Miscellaneous namelist options
