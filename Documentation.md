@@ -106,6 +106,6 @@ stop_after_smooth     |        | stop after smoothing
 development_diags     |        | enable development diagnostics (for developers)
 smooth_topo_file.     |\<str\> | use pre-computed smooth topo file
 write_rrfac_to_topo_file | | write refinement factor (rrfac) to final topo file (usually for debugging)
-source_data_identifier|\<str\> | ource topo data identifier (default gmted2010_modis_bedmachine)
+source_data_identifier|\<str\> | source topo data identifier (default gmted2010_modis_bedmachine)
 grid_descriptor_file_gll |\<str\> | grid descriptor file for dual grid configurations (separate physics grid configurations)
 interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remapping)
