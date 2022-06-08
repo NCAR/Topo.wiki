@@ -101,7 +101,7 @@ Namelist | Type | Description
 -- | -- | --
 no_ridges             |        | do not compute sub-grid scale variables related to orientation of ridges
 ridge2tiles           |        | ??? 
-output_data_directory |\<str\> | Directory where final topography file is placed (WARNING: software does not check is directory exists!). Default is output/
+output_data_directory |\<str\> | Directory where final topography file is placed (WARNING: software does not check if directory exists!). Default is output/
 stop_after_smooth     |        | stop after smoothing
 development_diags     |        | enable development diagnostics (for developers)
 smooth_topo_file.     |\<str\> | use pre-computed smooth topo file
