@@ -44,36 +44,50 @@ The topo software operates in terms of command line namelist variables, e.g.,
 
 ## Required namelist variables
 
-Namelist | Description
--- | --
-grid_descriptor_file=\<str\> |  specify either SCRIP or ESMF format grid-descriptor file
-intermediate_cs_name=\<str\> | specify intermediate cubed-sphere file (default on Cheyenne shown above)
-output_grid=\<str\>          | grid identifier (recommend to follow standard CIME naming convention)
-smoothing_scale=\<real\>| specify amount of smoothing; standard smoothing level used in CAM is 100.0km for 1 degree applications, 50.0km for 1/2 degree, and so on. For rougher topography reduce smoothing scale.
-name_email_of_creator=\<str\>| your name and Email address (for meta data on final netCDF file)
+Namelist | Type | Description
+-- | -- | --
+grid_descriptor_file | \<str\> |  specify either SCRIP or ESMF format grid-descriptor file
+intermediate_cs_name |\<str\>  | specify intermediate cubed-sphere file (default on Cheyenne shown above)
+output_grid          |\<str\>  | grid identifier (recommend to follow standard CIME naming convention)
+smoothing_scale      |\<real\> | specify amount of smoothing; standard smoothing level used in CAM is 100.0km for 1 degree applications, 50.0km for 1/2 degree, and so on. For rougher topography reduce smoothing scale.
+name_email_of_creator|\<str\>  | your name and Email address (for meta data on final netCDF file)
 
 ## Namelist variables for regional refinement grids
 
-rrfac_max=\<int\>    | maximum refinement level, e.g., for grids refining from 1 degree to 1/4 degree rrfac_max=4 [required for var res]
-rrfac_manipulation   | enable manipulation of rrfac (used for spectral-element grids)
+Namelist | Type | Description
+-- | -- | --
+rrfac_max | \<int\>    | maximum refinement level, e.g., for grids refining from 1 degree to 1/4 degree rrfac_max=4 [required for var res]
+rrfac_manipulation |  | enable manipulation of rrfac (used for spectral-element grids)
 
 
 ## Namelist variables for Laplacian smoother
 
-smoothing_over_ocean  | do not restrict smoother to only smooth over land (i.e. equal smoothing everywhere)
-smooth_phis_numcycle=\<int\>  | number of sub-cycles for Laplacian smoother (for stability)
+Please note that the Laplacian smoother is used by default.
 
+Namelist | Type | Description
+-- | -- | --
+smoothing_over_ocean |  | do not restrict smoother to only smooth over land (i.e. equal smoothing everywhere)
+smooth_phis_numcycle |\<int\>  | number of sub-cycles for Laplacian smoother (for stability)
+
+## Namelist variables for distance weighted smoother
+
+Namelist | Type | Description
+-- | -- | --
+distance_weighted_smoother |       | if not specified Laplacian smoothing operator used
+use_prefilter              |       | 
+fine_radius                |\<int\>|
 
 ## Miscellaneous namelist options
 
-Namelist | Description
--- | --
-no_ridges          | do not compute sub-grid scale variables related to orientation of ridges
-output_data_directory=\<str\> | Directory where final topography file is placed (WARNING: software does not check is directory exists!). Default is output/
-stop_after_smooth | stop after smoothing
-development_diags | enable development diagnostics (for developers)
-smooth_topo_file=\<str\> | use pre-computed smooth topo file
-write_rrfac_to_topo_file | write refinement factor (rrfac) to final topo file (usually for debugging)
-source_data_identifier=\<str\> | ource topo data identifier (default gmted2010_modis_bedmachine)
-grid_descriptor_file_gll=\<str\> | grid descriptor file for dual grid configurations (separate physics grid configurations)
-interpolate_phis  | bilinear interpolate PHIS to target grid (instead of remapping)
+Namelist | Type | Description
+-- | -- | --
+no_ridges             |        | do not compute sub-grid scale variables related to orientation of ridges
+ridge2tiles           |        | ??? 
+output_data_directory |\<str\> | Directory where final topography file is placed (WARNING: software does not check is directory exists!). Default is output/
+stop_after_smooth     |        | stop after smoothing
+development_diags     |        | enable development diagnostics (for developers)
+smooth_topo_file.     |\<str\> | use pre-computed smooth topo file
+write_rrfac_to_topo_file | | write refinement factor (rrfac) to final topo file (usually for debugging)
+source_data_identifier|\<str\> | ource topo data identifier (default gmted2010_modis_bedmachine)
+grid_descriptor_file_gll |\<str\> | grid descriptor file for dual grid configurations (separate physics grid configurations)
+interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remapping)
