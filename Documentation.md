@@ -1,2 +1,1 @@
-NCAR Global Model Topography Generation Software for Unstructured Grids
-...
+# How to generate "standard" present-day Earth topography files
