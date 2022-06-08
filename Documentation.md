@@ -1,4 +1,4 @@
-# How to generate "standard" topography files
+# How to setup topo software
 
 1. The instructions below assume you have cloned this repository and are in the repository directory. For example:
 ```
