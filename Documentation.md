@@ -49,7 +49,7 @@ Namelist | Type | Description
 grid_descriptor_file | \<str\> |  specify either SCRIP or ESMF format grid-descriptor file
 intermediate_cs_name |\<str\>  | specify intermediate cubed-sphere file (default on Cheyenne shown above)
 output_grid          |\<str\>  | grid identifier (recommend to follow standard CIME naming convention)
-smoothing_scale      |\<real\> | specify amount of smoothing; standard smoothing level used in CAM is 100.0km for 1 degree applications, 50.0km for 1/2 degree, and so on. For rougher topography reduce smoothing scale.
+smoothing_scale      |\<real\> | specify amount of smoothing; standard smoothing level used in CAM is 100.0km for 1 degree applications, 50.0km for 1/2 degree, and so on. For rougher topography at a specific resolution reduce smoothing scale
 name_email_of_creator|\<str\>  | your name and Email address (for meta data on final netCDF file)
 
 ## Namelist variables for regional refinement grids
