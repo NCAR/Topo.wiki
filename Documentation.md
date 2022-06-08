@@ -34,3 +34,12 @@ SUMMARY of cprnc:
  A total number of      0 fields on file 2 were not found on file 1.
   diff_test: the two files DIFFER only in their field lists
 ```
+
+# Required namelist variables
+
+The topo software operates in terms of command line namelist variables, e.g.,
+```
+./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc  --intermediate_cs_name /glade/p/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid ne30pg3 --smoothing_scale 100.0 --find_ridges --name_email_of_creator 'Peter Hjort Lauritzen, pel@ucar.edu' --output_data_directory output/
+```
+
+* ``` asdf```
