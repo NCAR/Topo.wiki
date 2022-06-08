@@ -35,6 +35,15 @@ SUMMARY of cprnc:
   diff_test: the two files DIFFER only in their field lists
 ```
 
+6. For a quick look at the variables on the topo file:
+```
+% module load ncl
+% source plot.sh
+```
+which produces the file raster.pdf
+
+
+
 # Namelist 
 
 The topo software operates in terms of command line namelist variables, e.g.,
