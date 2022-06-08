@@ -50,7 +50,10 @@ output_grid          | grid identifier (recommend to follow standard CIME naming
 smoothing_scale      | specify amount of smoothing; standard smoothing level used in CAM is 100.0km for 1 degree applications, 50.0km for 1/2 degree, and so on. For rougher topography reduce smoothing scale.
 name_email_of_creator| your name and Email address (for meta data on final netCDF file)
 
+# Optional namelist variables
+
 Namelist | Description
 -- | --
 find_ridges          | compute sub-grid scale variables related to orientation of ridges
 output_data_directory | Directory where final topography file is placed (WARNING: software does not check is directory exists!). Default is output/
+
