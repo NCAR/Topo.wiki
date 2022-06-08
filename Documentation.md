@@ -1,1 +1,1 @@
-# How to generate "standard" present-day Earth topography files
+# How to generate "standard" topography files
