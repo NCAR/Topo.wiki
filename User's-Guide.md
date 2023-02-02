@@ -7,7 +7,7 @@
 ```
 2. To run latest science validated tag:
 ```
-% git checkout NCAR_Topo_2_0
+% git checkout NCAR_Topo_2_0_1
 ```
 3. Code to generate topography data is in:
 ```
