@@ -115,3 +115,6 @@ interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remap
 
 # Examples
 
+Spectral-element refinement grid: Coarse resolution is ~100km and fine resolution is ~12.5km. In this case we set smoothing scale to what is appropriate for the coarse region (recommended value 100km) and then we have to set the max refinement factor which is 8 (in terms of namelist that is "--rrfac_max 8"). For NCAR Cheyenne compute system the command for generating the CONUS topography file would be:
+
+./cube_to_target --grid_descriptor_file='/glade/p/cesmdata/cseg/inputdata/share/meshes/ne0CONUSne30x8_ESMFmesh_c20200727.nc' --intermediate_cs_name='/glade/p/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc' --output_grid='ne0CONUSne30xx8' -u "Peter Hjort Lauritzen, pel@ucar.edu" --rrfac_max 4 --smoothing_scale=100.0 --rrfac_manipulation
