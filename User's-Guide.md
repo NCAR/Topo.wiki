@@ -1,3 +1,5 @@
+[please note that topo software works for regional grids]
+
 # How to setup topo software and test it
 
 1. The instructions below assume you have cloned this repository and are in the repository directory. For example:
