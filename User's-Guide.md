@@ -7,15 +7,11 @@
 % git clone https://github.com/NCAR/Topo
 % cd Topo
 ```
-2. To run latest science validated tag:
-```
-% git checkout NCAR_Topo_2_0_2
-```
-3. Code to generate topography data is in:
+2. Code to generate topography data is in:
 ```
 % cd cube_to_target
 ```
-4. Compile code (on NCAR's Cheyenne cluster). Any specific compiler options can be changed in machine_settings.make)
+3. Compile code (on NCAR's Cheyenne cluster). Any specific compiler options can be changed in machine_settings.make)
 ```
 % module load gcc           # load the module for access to gfortran
 % module li                 # verify that you have loaded the necessary modules
@@ -24,11 +20,11 @@
 % setenv LD_LIBRARY_PATH $LD_LIBRARY_PATH\:$NCAR_LDFLAGS_NETCDF #only needed on Casper; not Derecho (issue reported to master-builder)
 
 ```
-5. To test that code works properly you may run one of the fast regression tests:
+4. To test that code works properly you may run one of the fast regression tests:
 ```
 % source regr_test1.sh
 ```
-6. If the regression test passed you should see
+5. If the regression test passed you should see
 ```
 SUMMARY of cprnc:
  A total number of     22 fields were compared
