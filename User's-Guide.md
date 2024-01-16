@@ -17,8 +17,12 @@
 ```
 4. Compile code (on NCAR's Cheyenne cluster). Any specific compiler options can be changed in machine_settings.make)
 ```
-% module load gnu/9.1.0 
-% make
+% module load gcc           # load the module for access to gfortran
+% module li                 # verify that you have loaded the necessary modules
+% gmake -f Makefile clean   # verify the new files do what you expect
+% gmake -f Makefile
+% setenv LD_LIBRARY_PATH $LD_LIBRARY_PATH\:$NCAR_LDFLAGS_NETCDF #only needed on Casper; not Derecho (issue reported to master-builder)
+
 ```
 5. To test that code works properly you may run one of the fast regression tests:
 ```
