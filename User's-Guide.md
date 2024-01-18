@@ -112,6 +112,7 @@ write_rrfac_to_topo_file | | write refinement factor (rrfac) to final topo file 
 source_data_identifier|\<str\> | source topo data identifier (default gmted2010_modis_bedmachine)
 grid_descriptor_file_gll |\<str\> | grid descriptor file for dual grid configurations (separate physics grid configurations)
 interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remapping)
+jmax_segments | | specify number of overlap segments (estimated by software by default)
 
 # Examples
 
