@@ -11,7 +11,7 @@
 ```
 % cd cube_to_target
 ```
-3. Compile code (on NCAR's Cheyenne cluster). Any specific compiler options can be changed in machine_settings.make)
+3. Compile code (on NCAR's Derecho or Casper cluster). Any specific compiler options can be changed in machine_settings.make)
 ```
 % module load gcc           # load the module for access to gfortran (module load intel also an option)
 % module li                 # verify that you have loaded the necessary modules
