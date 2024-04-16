@@ -144,7 +144,7 @@ The ```--grid_descriptor_file_gll``` file is only for spectral-element applicati
 
 For more details see desciption above.
 
-For low resolution topography files (used for testing not science) we recommend using a low resolution intermediate cubed-sphere grid (otherwise the smoothing takes a very long time). The low resolution data is in this github github repository:
+For low resolution topography files (used for testing not science) we recommend using a low resolution intermediate cubed-sphere grid (otherwise the smoothing takes a very long time). The low resolution data is in this repository:
 
 ```Topo/regression-test-data/gmted2010_bedmachine-ncube0540-220518.nc```
 
