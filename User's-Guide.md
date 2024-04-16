@@ -118,15 +118,31 @@ jmax_segments | \<int\>| specify number of overlap segments (estimated by softwa
 
 Please note that the meta data for a topography file generated with this tool will have the command used to generate the topography file. 
 
-For example, on NCAR's supercomputer Derecho
+For example, on NCAR's supercomputer Derecho or Casper executing
 
 ```ncdump -h /glade/campaign/cesm/cesmdata/inputdata/atm/cam/topo/se/ne30pg3_gmted2010_modis_bedmachine_nc3000_Laplace0100_noleak_20240117.nc | less```
 
-which should results in
+should results in
 
 ![Screenshot 2024-04-15 at 6 36 12 PM](https://github.com/NCAR/Topo/assets/8782989/40ae3a71-bb10-4bfd-ba6f-fb0900616b77)
 
-Look for ```:data_script = "./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --grid_descriptor_file_gll ../regression-test-data/ne30np4.nc --output_grid ne30pg3 --smoothing_scale 100.00000000000000 --name_email_of_creator Peter" ```
+If one lookes for ```:data_script = "./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --grid_descriptor_file_gll ../regression-test-data/ne30np4.nc --output_grid ne30pg3 --smoothing_scale 100.00000000000000 --name_email_of_creator Peter" ``` one can see the command.
+
+The grid descriptor file for supported CESM applications can also be found in the CESM input data directory:
+
+```/glade/campaign/cesm/cesmdata/inputdata/share/meshes/```
+
+The topography softare supports SCRIP and ESMF formats.
+
+The intermediate cubed-sphere grid data (```intermediate_cs_name```) does not need to be changed unless the user would like to use a different surface topography dataset. This dataset uses GMTED2010 dataset merged with Bedmachine data for the polar regions.
+
+The ```--grid_descriptor_file_gll``` file is only for spectral-element applications that use a separate physics grid.
+
+```--output_grid``` is just the grid identifier and can be freely chosen by the user.
+
+```--smoothing_scale``` is the smoothing scale which, for standard climate applications, usually matches the resolution of the grid in kilometers.
+
+For more details see desciption above.
 
 ### MPAS uniform resolution grid
 
@@ -136,11 +152,11 @@ Command, on Derecho/Casper, to generate a standard 1 degree (~120km) MPAS topogr
 ./cube_to_target --grid_descriptor_file /glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa120z32_ESMFmesh_cdf5_c20210120.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid mpasa120 --smoothing_scale 100.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/"
 ```
 
-For larger jobs plase submit job with
+For larger jobs please submit job with
 
 ```qcmd -l walltime=4:00:00 -l select=1:ncpus=1 -A your_project_number -- ./cube_to_target --grid_descriptor_file /glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa120z32_ESMFmesh_cdf5_c20210120.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid mpasa120 --smoothing_scale 100.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/```
 
-If one would like to produce a 1/2 degree topography file change smoothing radius to ~50km (```--smoothing_scale 50.0```) and point to the 1/2 degree grid descriptor file (```/glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa60_ESMFmesh-20210803.nc```):
+If one would like to produce a 1/2 degree topography file, change smoothing radius to ~50km (```--smoothing_scale 50.0```) and point to the 1/2 degree grid descriptor file (```/glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa60_ESMFmesh-20210803.nc```):
 
 ```
 ./cube_to_target --grid_descriptor_file /glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa60_ESMFmesh-20210803.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid mpasa60 --smoothing_scale 50.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/"
