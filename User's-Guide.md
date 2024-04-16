@@ -116,6 +116,42 @@ jmax_segments | \<int\>| specify number of overlap segments (estimated by softwa
 
 # Examples
 
-Spectral-element CONUS grid: Coarse resolution is ~100km and fine resolution is ~12.5km. In this case we set smoothing scale to what is appropriate for the coarse region (recommended value 100km) and then we have to set the max refinement factor which in this case is 8 (in terms of namelist that is "--rrfac_max 8"). For NCAR Cheyenne compute system the command for generating the CONUS topography file would be:
+Please note that the meta data for a topography file generated with this tool will have the command used to generate the topography file. 
+
+For example, on NCAR's supercomputer Derecho
+
+```ncdump -h /glade/campaign/cesm/cesmdata/inputdata/atm/cam/topo/se/ne30pg3_gmted2010_modis_bedmachine_nc3000_Laplace0100_noleak_20240117.nc | less```
+
+which should results in
+
+![Screenshot 2024-04-15 at 6 36 12 PM](https://github.com/NCAR/Topo/assets/8782989/40ae3a71-bb10-4bfd-ba6f-fb0900616b77)
+
+Look for ```:data_script = "./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --grid_descriptor_file_gll ../regression-test-data/ne30np4.nc --output_grid ne30pg3 --smoothing_scale 100.00000000000000 --name_email_of_creator Peter" ```
+
+### MPAS uniform resolution grid
+
+Command, on Derecho/Casper, to generate a standard 1 degree (~120km) MPAS topography file is
+
+```
+./cube_to_target --grid_descriptor_file /glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa120z32_ESMFmesh_cdf5_c20210120.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid mpasa120 --smoothing_scale 100.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/"
+```
+
+For larger jobs plase submit job with
+
+```qcmd -l walltime=4:00:00 -l select=1:ncpus=1 -A your_project_number -- ./cube_to_target --grid_descriptor_file /glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa120z32_ESMFmesh_cdf5_c20210120.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid mpasa120 --smoothing_scale 100.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/```
+
+If one would like to produce a 1/2 degree topography file change smoothing radius to ~50km (```--smoothing_scale 50.0```) and point to the 1/2 degree grid descriptor file (```/glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa60_ESMFmesh-20210803.nc```):
+
+```
+./cube_to_target --grid_descriptor_file /glade/campaign/cesm/cesmdata/inputdata/share/meshes/mpasa60_ESMFmesh-20210803.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid mpasa60 --smoothing_scale 50.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/"
+```
+
+### Spectral-element CONUS grid: 
+
+Coarse resolution is ~100km and fine resolution is ~12.5km. In this case we set smoothing scale to what is appropriate for the coarse region (recommended value 100km) and then we have to set the max refinement factor which in this case is 8 (in terms of namelist that is "--rrfac_max 8"). For NCAR Cheyenne compute system the command for generating the CONUS topography file would be:
 
 qcmd -l walltime=4:00:00 -l select=1:ncpus=1 -A your_project_number -- ./cube_to_target --rrfac_manipulation --grid_descriptor_file='/glade/p/acom/MUSICA/musica_repo/ne0np4.CONUS.ne30x4/grids/CONUS_ne30x4_np4_SCRIP.nc' --intermediate_cs_name='/glade/p/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc' --output_grid='ne0CONUSne30x4' --name_email_of_creator="Peter Hjort Lauritzen, pel@ucar.edu" --rrfac_max=4 --smoothing_scale=100.0
+
+If one wanted a 1/2 degree topography file change 
+
+
