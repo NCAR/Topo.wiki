@@ -122,7 +122,7 @@ For example, on NCAR's supercomputer Derecho or Casper executing
 
 ```ncdump -h /glade/campaign/cesm/cesmdata/inputdata/atm/cam/topo/se/ne30pg3_gmted2010_modis_bedmachine_nc3000_Laplace0100_noleak_20240117.nc | less```
 
-should results in
+should result in
 
 ![Screenshot 2024-04-15 at 6 36 12 PM](https://github.com/NCAR/Topo/assets/8782989/40ae3a71-bb10-4bfd-ba6f-fb0900616b77)
 
@@ -143,6 +143,11 @@ The ```--grid_descriptor_file_gll``` file is only for spectral-element applicati
 ```--smoothing_scale``` is the smoothing scale which, for standard climate applications, usually matches the resolution of the grid in kilometers.
 
 For more details see desciption above.
+
+For low resolution topography files (used for testing not science) we recommend using a low resolution intermediate cubed-sphere grid (otherwise the smoothing takes a very long time). The low resolution data is in this github github repository:
+
+```Topo/regression-test-data/gmted2010_bedmachine-ncube0540-220518.nc```
+
 
 ### MPAS uniform resolution grid
 
