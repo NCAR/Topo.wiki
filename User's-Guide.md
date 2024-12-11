@@ -119,7 +119,7 @@ source_data_identifier|\<str\> | source topo data identifier (default gmted2010_
 grid_descriptor_file_gll |\<str\> | grid descriptor file for dual grid configurations (separate physics grid configurations)
 interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remapping)
 jmax_segments | \<int\>| specify number of overlap segments (estimated by software by default)
-
+compute_sgh30_from_sgh_fac| \<real\>| If ```compute_sgh30_from_sgh_fac>0``` then overwrite ```SGH30``` with ```SGH*compute_sgh30_from_sgh_fac```
 # Examples
 
 Please note that the meta data for a topography file generated with this tool will have the command used to generate the topography file. 
