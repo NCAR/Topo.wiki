@@ -11,6 +11,12 @@
 ```
 % cd cube_to_target
 ```
+
+For larger topo file generation use a Casper node:
+```
+execcasper -A P03010039 -l select=1:ncpus=4:mem=100GB
+```
+
 3. Compile code (on NCAR's Derecho or Casper cluster). Any specific compiler options can be changed in machine_settings.make)
 ```
 % module load gcc           # load the module for access to gfortran (module load intel also an option)
