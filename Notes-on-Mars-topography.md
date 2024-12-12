@@ -13,6 +13,10 @@ At line 206 of file ridge_ana.F90
 Fortran runtime error: Index '3010' of dimension 1 of array 'terr_dev_halo' outside of expected range (3008:-7)
 ```
 
+Fix with this temporary fix:
+
+https://github.com/NCAR/Topo/issues/64
+
 # bin_to_cube
 
 When running on Derecho the model stopped with error message "Killed". It looks like it ran out of memory. Problem fixed by logging into casper and run on a node with:
