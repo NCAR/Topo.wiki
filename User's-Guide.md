@@ -108,7 +108,7 @@ fine_radius                |\<int\>|
 
 Namelist | Type | Description
 -- | -- | --
-greendlndantarcsgh30_fac | \<real\>| Enhance SGH30 with ```greendlndantarcsgh30_fac``` (=2.5 recommended at 1 degree target grid resolution) over Greenland and Antarctica
+greenlndantarcsgh30_fac | \<real\>| Enhance SGH30 with ```greenlndantarcsgh30_fac``` (=2.5 recommended at 1 degree target grid resolution) over Greenland and Antarctica
 no_ridges             |        | do not compute sub-grid scale variables related to orientation of ridges
 ridge2tiles           |        | ??? 
 output_data_directory |\<str\> | directory where final topography file is placed (WARNING: software does not check if directory exists!). Default is output/
