@@ -121,6 +121,7 @@ grid_descriptor_file_gll |\<str\> | grid descriptor file for dual grid configura
 interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remapping)
 jmax_segments | \<int\>| specify number of overlap segments (estimated by software by default)
 compute_sgh30_from_sgh_fac| \<real\>| If ```compute_sgh30_from_sgh_fac>0``` then overwrite ```SGH30``` with ```SGH*compute_sgh30_from_sgh_fac```
+greenlndantarcsgh30_fac | \<real\>| SGH30 is scaled with ```greenlndantarcsgh30_fac``` over Greenland and Antarctica
 # Examples
 
 Please note that the meta data for a topography file generated with this tool will have the command used to generate the topography file. 
@@ -154,6 +155,16 @@ For more details see desciption above.
 For low resolution topography files (used for testing not science) we recommend using a low resolution intermediate cubed-sphere grid (otherwise the smoothing takes a very long time). The low resolution data is in this repository:
 
 ```Topo/regression-test-data/gmted2010_bedmachine-ncube0540-220518.nc```
+
+### CESM3 workhorse (1 degree spectral-elements dynamical core with physics grid: ```ne30pg3```)
+
+Command, on Derecho/Casper, to generate a standard 1 degree (~110km) SE-CSLAM topography file is
+
+```
+./cube_to_target --grid_descriptor_file ../regression-test-data/ne30pg3.nc --intermediate_cs_name /glade/campaign/cgd/amp/pel/topo/cubedata/gmted2010_modis_bedmachine-ncube3000-220518.nc --output_grid ne30pg3 --smoothing_scale 100.0 --name_email_of_creator Peter Hjort Lauritzen, pel@ucar.edu --output_data_directory output/ --greenlndantarcsgh30_fac 2.5 --grid_descriptor_file_gll ../regression-test-data/ne30np4.nc
+```
+
+Note that ```SGH30``` is increased (multiplied) by 2.5 over Greenland and Antarctica. This was done to improve the surface-mass balance for this particular resolution due to insufficient resolution to accurately simulate flow over these areas. It is not recommended to apply this scaling at higher horizontal resolutions without carefully evaluating if it is neccesary to artificially increase SGH30.
 
 
 ### MPAS uniform resolution grid
