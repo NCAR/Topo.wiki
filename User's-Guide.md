@@ -14,7 +14,7 @@
 
 For larger topo file generation use a Casper node:
 ```
-execcasper -A P03010039 -l select=1:ncpus=4:mem=100GB
+execcasper -A P03010039 -l select=1:ncpus=1:mem=200GB
 ```
 
 3. Compile code (on NCAR's Derecho or Casper cluster). Any specific compiler options can be changed in machine_settings.make)
