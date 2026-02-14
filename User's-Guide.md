@@ -123,6 +123,9 @@ interpolate_phis  | | bilinear interpolate PHIS to target grid (instead of remap
 jmax_segments | \<int\>| specify number of overlap segments (estimated by software by default)
 compute_sgh30_from_sgh_fac| \<real\>| If ```compute_sgh30_from_sgh_fac>0``` then overwrite ```SGH30``` with ```SGH*compute_sgh30_from_sgh_fac```
 greenlndantarcsgh30_fac | \<real\>| SGH30 is scaled with ```greenlndantarcsgh30_fac``` over Greenland and Antarctica
+compute_sgh30_from_sgh_fac| \<real\>| If ```compute_sgh30_from_sgh_fac>0``` then overwrite ```SGH30``` with ```SGH*compute_sgh30_from_sgh_fac```
+greenlndantarcsgh30_fac | \<real\>| SGH30 is scaled with ```greenlndantarcsgh30_fac``` over Greenland and Antarctica
+gravity | \<real\>| if ```gravity``` specified overwrite Earth gravity with user specified value for computation of PHIS
 # Examples
 
 Please note that the meta data for a topography file generated with this tool will have the command used to generate the topography file. 
